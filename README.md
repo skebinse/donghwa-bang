@@ -6,7 +6,7 @@
 
 ```
 index.html   화면, 스타일, 읽기 기능
-stories.js   이야기 데이터 (14편)
+stories.js   이야기 데이터 (22편)
 img/         삽화 (선택)
 ```
 
@@ -72,6 +72,14 @@ img/<id>/01.webp         1장, 02.webp, 03.webp …
 | gaeguri | 청개구리 | 6 |
 | matdol | 바닷물은 왜 짤까 | 7 |
 | banggwi | 방귀쟁이 며느리 | 9 |
+| gotgam | 호랑이와 곶감 | 8 |
+| sogadoen | 소가 된 게으름뱅이 | 8 |
+| saemmul | 젊어지는 샘물 | 8 |
+| ureong | 우렁 각시 | 8 |
+| jaepan | 토끼의 재판 | 8 |
+| buchae | 빨간 부채 파란 부채 | 9 |
+| gaegoyang | 개와 고양이 | 9 |
+| kkuldanji | 훈장님의 꿀단지 | 8 |
 
 ## 저작권
 
