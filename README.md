@@ -18,7 +18,17 @@ img/         삽화 (선택)
 npx serve .        # 또는 python3 -m http.server
 ```
 
-GitHub Pages, Netlify, Vercel 등 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+## 배포 (GitHub Pages)
+
+`main`에 푸시하면 `.github/workflows/pages.yml`이 자동으로 배포합니다. 처음 한 번만 설정이 필요합니다.
+
+1. 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
+2. **Actions** 탭에서 *Deploy to GitHub Pages*를 실행하거나(`Run workflow`), `main`에 아무 커밋이나 푸시합니다.
+3. 주소: `https://skebinse.github.io/donghwa-bang/`
+
+비공개 저장소에서 Pages를 쓰려면 GitHub Pro 이상 요금제가 필요합니다. 무료 계정이면 저장소를 공개로 바꿔야 합니다. Pages 사이트 자체는 어느 경우든 누구나 볼 수 있습니다.
+
+Netlify, Vercel 등 다른 정적 호스팅에도 그대로 올릴 수 있습니다.
 
 ## 기능
 
