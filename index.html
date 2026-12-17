@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>옛날옛적 동화방</title>
-<meta name="claude:search" content="아이에게 읽어주는 한국 전래동화 사이트. 흥부와 놀부, 콩쥐 팥쥐, 해님 달님 같은 옛이야기를 한 장씩 넘기며 읽고, 소리 내어 읽어주기와 잠자리 모드로 볼 수 있습니다. 토끼와 자라, 선녀와 나무꾼, 견우와 직녀, 호랑이와 곶감, 우렁 각시, 반쪽이 등 27편이 있고 색동 줄무늬의 그림책 스타일입니다. 동화책, 옛날이야기, 베드타임 스토리.">
+<meta name="claude:search" content="아이에게 읽어주는 한국 전래동화 사이트. 흥부와 놀부, 콩쥐 팥쥐, 해님 달님 같은 옛이야기를 한 장씩 넘기며 읽고, 소리 내어 읽어주기와 잠자리 모드로 볼 수 있고, 제목 검색도 됩니다. 토끼와 자라, 선녀와 나무꾼, 견우와 직녀, 호랑이와 곶감, 우렁 각시, 반쪽이 등 27편이 있고 색동 줄무늬의 그림책 스타일입니다. 동화책, 옛날이야기, 베드타임 스토리.">
 <meta name="description" content="흥부와 놀부, 콩쥐 팥쥐, 해님 달님 등 우리 전래동화 27편을 한 장씩 넘기며 아이에게 읽어주는 동화방. 읽어주기, 잠자리 모드, 이어 읽기를 지원합니다.">
 <meta property="og:title" content="옛날옛적 동화방">
 <meta property="og:description" content="엄마 아빠가 읽어주는 우리 옛이야기 27편">
@@ -54,7 +54,14 @@ header.hero{background:var(--main);color:#fff;padding-top:8px;padding-bottom:0}
 .head h2{font-size:clamp(30px,4vw,42px)}
 .head p{margin:0;color:var(--soft)}
 .head small{font-size:.5em;color:var(--soft)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%;min-height:48px;padding:0 48px 0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.search input:focus{outline:none;border-color:var(--blu)}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:none;font-size:20px;color:var(--soft)}
+.search button[hidden]{display:none}
 .chip{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:16px}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .empty{color:var(--soft)}
@@ -120,7 +127,10 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 <main class="band" id="list">
  <div class="wrap">
   <div class="head"><h2>이야기 책장 <small id="count"></small></h2><p>4~8세 기준으로 무서운 장면은 순하게 바꿔 썼어요.</p></div>
-  <div class="chips" id="chips" role="group" aria-label="이야기 고르기"></div>
+  <div class="tools">
+   <div class="search" role="search"><input id="q" type="search" placeholder="제목 검색 (예: 호랑이, ㅎㅂ)" aria-label="제목 검색" autocomplete="off"><button id="qx" type="button" aria-label="검색어 지우기" hidden>×</button></div>
+   <div class="chips" id="chips" role="group" aria-label="이야기 고르기"></div>
+  </div>
   <div class="grid" id="grid"></div>
  </div>
 </main>
@@ -180,12 +190,23 @@ const FILTERS=[['all','전체'],['short','6분 이하'],['young','4세부터'],[
 $('chips').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;$('chips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));shelf()});
 const reading=s=>{const at=store.get('pg:'+s.id,0);return at>0&&at<s.p.length?at:0};
+/* 검색: 제목·소개·주제, 초성(ㅎㅂ → 흥부)도 찾음 */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=t=>[...t].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
+const norm=t=>t.replace(/\s+/g,'').toLowerCase();
+const isCho=q=>/^[ㄱ-ㅎ]+$/.test(q);
+const match=(s,q)=>{if(!q)return true;const hay=norm(s.t+'|'+s.sub+'|'+s.tag);return isCho(q)?cho(hay).includes(q):hay.includes(q)};
+let query='';
 function shelf(){
- const list=S.filter(s=>filter==='all'||(filter==='short'&&s.min<=6)||(filter==='young'&&s.age.startsWith('4'))||(filter==='reading'&&reading(s)));
+ const list=S.filter(s=>filter==='all'||(filter==='short'&&s.min<=6)||(filter==='young'&&s.age.startsWith('4'))||(filter==='reading'&&reading(s))).filter(s=>match(s,query));
  $('count').textContent=`${list.length}편`;
- $('grid').innerHTML=list.length?list.map(s=>{const at=reading(s);return `<button class="card" data-id="${s.id}">${ph(`img/${s.id}/cover.${IMG}`,'표지 자리',s.t,s.color,'cover')}<div><h3>${s.t}</h3><p>${s.sub}</p><span class="meta"><i>${s.age}</i><i>약 ${s.min}분</i><i>${s.p.length}장</i><i>${s.tag}</i>${at?`<i class="on">${at+1}장부터 이어 읽기</i>`:''}</span></div></button>`}).join(''):'<p class="empty">아직 읽다 만 이야기가 없어요.</p>';
+ $('grid').innerHTML=list.length?list.map(s=>{const at=reading(s);return `<button class="card" data-id="${s.id}">${ph(`img/${s.id}/cover.${IMG}`,'표지 자리',s.t,s.color,'cover')}<div><h3>${s.t}</h3><p>${s.sub}</p><span class="meta"><i>${s.age}</i><i>약 ${s.min}분</i><i>${s.p.length}장</i><i>${s.tag}</i>${at?`<i class="on">${at+1}장부터 이어 읽기</i>`:''}</span></div></button>`}).join(''):`<p class="empty">${query?`‘${esc($('q').value.trim())}’에 맞는 이야기가 없어요.`:'아직 읽다 만 이야기가 없어요.'}</p>`;
  loadImgs($('grid'));
 }
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('q').addEventListener('input',()=>{query=norm($('q').value);$('qx').hidden=!$('q').value;shelf()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('q').value){$('q').value='';$('q').dispatchEvent(new Event('input'))}});
+$('qx').addEventListener('click',()=>{$('q').value='';$('q').dispatchEvent(new Event('input'));$('q').focus()});
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash=c.dataset.id});
 $('pick').addEventListener('click',()=>{location.hash=S[Math.floor(Math.random()*S.length)].id});
 shelf();loadImgs(document);
