@@ -6,7 +6,7 @@
 
 ```
 index.html   화면, 스타일, 읽기 기능
-stories.js   이야기 데이터 (22편)
+stories.js   이야기 데이터 (27편)
 img/         삽화 (선택)
 ```
 
@@ -80,6 +80,11 @@ img/<id>/01.webp         1장, 02.webp, 03.webp …
 | buchae | 빨간 부채 파란 부채 | 9 |
 | gaegoyang | 개와 고양이 | 9 |
 | kkuldanji | 훈장님의 꿀단지 | 8 |
+| banjjogi | 반쪽이 | 8 |
+| daseot | 재주 많은 다섯 친구 | 9 |
+| joppal | 좁쌀 한 톨로 장가든 총각 | 8 |
+| juljuri | 줄줄이 꿴 호랑이 | 8 |
+| jihye | 지혜로운 아이 | 8 |
 
 ## 저작권
 
