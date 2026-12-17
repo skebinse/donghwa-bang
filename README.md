@@ -71,7 +71,7 @@ img/<id>/01.webp         1장, 02.webp, 03.webp …
 |---|---|---|
 | heungbu | 흥부와 놀부 | 10 |
 | kongjwi | 콩쥐 팥쥐 | 9 |
-| haenim | 해님 달님 | 8 |
+| haenim | 해님 달님 | 9 |
 | tokki | 토끼와 자라 | 8 |
 | hokburi | 혹부리 영감 | 8 |
 | hyeongje | 의좋은 형제 | 8 |
