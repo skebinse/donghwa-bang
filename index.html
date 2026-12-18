@@ -95,6 +95,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 .page{max-width:820px;width:100%;display:grid;gap:18px}
 .big{width:100%;max-width:min(100%,calc(42vh*16/9));justify-self:center}
 .page p{margin:0;font-size:var(--fs,22px);line-height:1.85;word-break:keep-all}
+.page.solo{max-width:680px}.page.solo p{font-size:calc(var(--fs,22px) * 1.15);line-height:1.95}
 .page p.say{color:var(--rk,var(--ink))}
 .end{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 22px}
 .end h3{font-size:24px;margin:0 0 8px}
@@ -217,7 +218,7 @@ function render(){
  const s=cur,n=s.p.length,last=pg===n;
  let h;
  if(last){h=`<div class="page"><div class="end"><h3>이야기가 주는 마음</h3><p>${s.lesson}</p></div><div class="end"><h3>아이와 이야기 나눠요</h3><ul>${s.ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div>`}
- else{const [scene,txt]=s.p[pg];h=`<div class="page">${ph(`img/${s.id}/${nn(pg)}.${IMG}`,`${pg+1}장 삽화 자리`,scene,s.color,'big')}<p id="txt">${txt}</p></div>`}
+ else{const [scene,txt]=s.p[pg];h=scene?`<div class="page">${ph(`img/${s.id}/${nn(pg)}.${IMG}`,`${pg+1}장 삽화 자리`,scene,s.color,'big')}<p id="txt">${txt}</p></div>`:`<div class="page solo"><p id="txt">${txt}</p></div>`}
  $('stage').innerHTML=h;$('stage').scrollTop=0;loadImgs($('stage'));
  $('dots').innerHTML=Array.from({length:n+1},(_,i)=>`<b class="${i===pg?'on':''}"></b>`).join('');
  $('prev').disabled=pg===0;
