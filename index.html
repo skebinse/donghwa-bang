@@ -186,15 +186,17 @@ const IMG='webp';
  * AdSense 승인 후 client(ca-pub-…)와 광고 단위 ID를 넣으면 광고가 나옵니다.
  * 비어 있으면 광고 자리는 숨겨지고, 주소 끝에 ?ads=preview 를 붙이면 자리만 미리 보입니다.
  * 아이가 읽는 장에는 광고를 두지 않습니다 (책장 아래, 이야기 마지막 장에만).
+ * kids:true  아동 대상 운영. 맞춤 광고를 요청하지 않음(수익 낮음, 안전).
+ * kids:false 부모 대상 운영. 일반 광고(맞춤 광고 포함). privacy.html 3번 항목도 함께 고칠 것.
  */
-const ADS={client:'',slots:{home:'',end:''}};
+const ADS={client:'',slots:{home:'',end:''},kids:true};
 const adPreview=/[?&]ads=preview\b/.test(location.search);
 const adOn=!!ADS.client;
 if(adOn){
  const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';
  sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ADS.client);
  document.head.appendChild(sc);
- (window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;
+ if(ADS.kids)(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;
 }
 function fillAd(el){
  const slot=ADS.slots[el.dataset.slot];

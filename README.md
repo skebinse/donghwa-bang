@@ -49,7 +49,8 @@ Netlify, Vercel 등 다른 정적 호스팅에도 그대로 올릴 수 있습니
 - 설정은 `index.html`의 `const ADS={client:'',slots:{home:'',end:''}}` 한 줄입니다.
 - 비어 있으면 광고 자리는 숨겨집니다. 주소 끝에 `?ads=preview`를 붙이면 자리만 미리 볼 수 있습니다.
 - AdSense 승인 후 `client`에 `ca-pub-…`, `slots`에 광고 단위 ID를 넣고 푸시하면 광고가 나옵니다.
-- 어린이가 함께 보는 사이트라 맞춤형 광고를 요청하지 않도록(`requestNonPersonalizedAds`) 해 두었습니다.
+- `kids:true`(기본)는 아동 대상 운영입니다. 맞춤형 광고를 요청하지 않아(`requestNonPersonalizedAds`) 수익은 낮지만 안전합니다. AdSense 설정에서도 아동 대상 사이트로 표시하세요.
+- `kids:false`는 부모 대상 운영입니다. 일반 광고가 나옵니다. 이때는 사이트 문구를 부모 대상으로 분명히 하고 `privacy.html` 3번 항목을 고쳐야 합니다.
 - AdSense가 안내하는 `ads.txt`는 저장소 루트에 두면 배포에 함께 포함됩니다.
 - AdSense 심사에 필요한 개인정보처리방침은 `privacy.html`입니다. 문의처를 채워 넣으세요.
 
