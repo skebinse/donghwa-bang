@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>옛날옛적 동화방</title>
 <meta name="claude:search" content="아이에게 읽어주는 한국 전래동화 사이트. 흥부와 놀부, 콩쥐 팥쥐, 해님 달님 같은 옛이야기를 한 장씩 넘기며 읽고, 소리 내어 읽어주기와 잠자리 모드로 볼 수 있고, 제목 검색도 됩니다. 토끼와 자라, 선녀와 나무꾼, 견우와 직녀, 호랑이와 곶감, 우렁 각시, 반쪽이 등 27편이 있고 색동 줄무늬의 그림책 스타일입니다. 동화책, 옛날이야기, 베드타임 스토리.">
-<meta name="description" content="흥부와 놀부, 콩쥐 팥쥐, 해님 달님 등 우리 전래동화 27편을 한 장씩 넘기며 아이에게 읽어주는 동화방. 읽어주기, 잠자리 모드, 이어 읽기를 지원합니다.">
+<meta name="description" content="흥부와 놀부, 콩쥐 팥쥐, 해님 달님 등 우리 전래동화 27편을 한 장씩 넘기며 부모님이 아이에게 읽어 주는 동화방. 읽어주기, 잠자리 모드, 이어 읽기를 지원합니다.">
 <meta property="og:title" content="옛날옛적 동화방">
-<meta property="og:description" content="엄마 아빠가 읽어주는 우리 옛이야기 27편">
+<meta property="og:description" content="부모님이 아이에게 읽어 주는 우리 옛이야기 27편">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f26b3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f26b3a'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23fff8ee'/%3E%3C/svg%3E">
@@ -123,12 +123,12 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<nav><b>옛날옛적 동화방</b><span>엄마 아빠가 읽어주는 옛이야기</span></nav>
+<nav><b>옛날옛적 동화방</b><span>부모님이 읽어 주는 옛이야기</span></nav>
 <header class="hero band">
  <div class="wrap">
   <div class="txt">
    <h1>오늘 밤엔<br>어떤 이야기를<br>읽어줄까요?</h1>
-   <p>할머니의 할머니 때부터 전해 내려온 우리 옛이야기를 아이 눈높이에 맞게 새로 썼어요. 한 장씩 넘기며 천천히 읽어주세요.</p>
+   <p>부모님이 아이에게 소리 내어 읽어 주는 전래동화 모음이에요. 할머니의 할머니 때부터 전해 내려온 우리 옛이야기를 아이 눈높이에 맞게 새로 썼어요. 한 장씩 넘기며 천천히 읽어 주세요.</p>
    <button class="go" id="pick">오늘의 이야기 고르기</button>
   </div>
   <figure class="ph hero-ph" data-src="img/hero.webp"><span><b>대표 삽화 자리</b>달밤 초가지붕 위에 하얀 박이 열리고 제비가 나는 장면</span></figure>
@@ -157,7 +157,7 @@ footer a{color:inherit}
  </div>
 </section>
 <div class="stripe"></div>
-<footer>여기 실린 글은 예부터 전해 오는 옛이야기의 줄거리를 바탕으로 새로 쓴 것입니다. · <a href="privacy.html">개인정보처리방침</a></footer>
+<footer>옛날옛적 동화방은 보호자(부모님)를 위한 서비스예요. 아이 혼자보다는 보호자와 함께 이용해 주세요.<br>여기 실린 글은 예부터 전해 오는 옛이야기의 줄거리를 바탕으로 새로 쓴 것입니다. · <a href="privacy.html">개인정보처리방침</a></footer>
 
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="rt">
  <div class="bar">
@@ -189,7 +189,7 @@ const IMG='webp';
  * kids:true  아동 대상 운영. 맞춤 광고를 요청하지 않음(수익 낮음, 안전).
  * kids:false 부모 대상 운영. 일반 광고(맞춤 광고 포함). privacy.html 3번 항목도 함께 고칠 것.
  */
-const ADS={client:'',slots:{home:'',end:''},kids:true};
+const ADS={client:'',slots:{home:'',end:''},kids:false};
 const adPreview=/[?&]ads=preview\b/.test(location.search);
 const adOn=!!ADS.client;
 if(adOn){
