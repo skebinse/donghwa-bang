@@ -101,6 +101,17 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 .end h3{font-size:24px;margin:0 0 8px}
 .end ul{margin:0;padding-left:1.2em}
 .end li{margin:4px 0}
+.page p.origin{margin:0;color:var(--soft);font-size:15px;line-height:1.6;text-align:center}
+.page .ad{margin-bottom:24px}
+/* 광고 자리 */
+.ad{display:none;margin:0 auto;max-width:970px;text-align:center}
+.ad.on{display:block}
+.ad small{display:block;font-size:12px;color:var(--soft);margin-bottom:4px}
+.ad .box{min-height:100px}
+.ad.preview .box{display:grid;place-items:center;border:2px dashed var(--line);border-radius:16px;color:var(--soft);font-size:14px}
+.ad-home{padding:0 max(5vw,16px) clamp(28px,4vw,48px)}
+.page .ad{margin-top:8px;width:100%}
+footer a{color:inherit}
 .foot{display:flex;align-items:center;gap:12px;padding:12px max(3vw,12px);border-top:2px solid var(--line)}
 .foot button.pg{min-height:52px;min-width:96px;border-radius:16px;border:0;background:var(--red);color:#fff;font-family:Jua;font-size:20px}
 .foot button.pg:disabled{opacity:.35;cursor:default}
@@ -135,6 +146,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
   <div class="grid" id="grid"></div>
  </div>
 </main>
+<aside class="ad ad-home" data-slot="home" aria-label="광고"></aside>
 
 <section class="tips band">
  <div class="wrap">
@@ -145,7 +157,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
  </div>
 </section>
 <div class="stripe"></div>
-<footer>여기 실린 글은 예부터 전해 오는 옛이야기의 줄거리를 바탕으로 새로 쓴 것입니다.</footer>
+<footer>여기 실린 글은 예부터 전해 오는 옛이야기의 줄거리를 바탕으로 새로 쓴 것입니다. · <a href="privacy.html">개인정보처리방침</a></footer>
 
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="rt">
  <div class="bar">
@@ -170,6 +182,32 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 const S=window.STORIES||[];
 const $=i=>document.getElementById(i);
 const IMG='webp';
+/* ---------- 광고 (Google AdSense) ----------
+ * AdSense 승인 후 client(ca-pub-…)와 광고 단위 ID를 넣으면 광고가 나옵니다.
+ * 비어 있으면 광고 자리는 숨겨지고, 주소 끝에 ?ads=preview 를 붙이면 자리만 미리 보입니다.
+ * 아이가 읽는 장에는 광고를 두지 않습니다 (책장 아래, 이야기 마지막 장에만).
+ */
+const ADS={client:'',slots:{home:'',end:''}};
+const adPreview=/[?&]ads=preview\b/.test(location.search);
+const adOn=!!ADS.client;
+if(adOn){
+ const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';
+ sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(ADS.client);
+ document.head.appendChild(sc);
+ (window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;
+}
+function fillAd(el){
+ const slot=ADS.slots[el.dataset.slot];
+ if(adOn&&slot){
+  el.className+=' on';
+  el.innerHTML=`<small>광고</small><ins class="adsbygoogle box" style="display:block" data-ad-client="${ADS.client}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+  try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+ }else if(adPreview){
+  el.className+=' on preview';
+  el.innerHTML='<small>광고</small><div class="box">광고 자리 (Google AdSense)</div>';
+ }
+}
+document.querySelectorAll('.ad[data-slot]').forEach(fillAd);
 const store={get(k,d){try{const v=localStorage.getItem('dh:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dh:'+k,JSON.stringify(v))}catch(e){}}};
 let cur=null,pg=0,fs=store.get('fs',22),night=store.get('night',false),speaking=false,filter='all';
 const tts='speechSynthesis' in window;
@@ -217,9 +255,9 @@ const nn=i=>String(i+1).padStart(2,'0');
 function render(){
  const s=cur,n=s.p.length,last=pg===n;
  let h;
- if(last){h=`<div class="page"><div class="end"><h3>이야기가 주는 마음</h3><p>${s.lesson}</p></div><div class="end"><h3>아이와 이야기 나눠요</h3><ul>${s.ask.map(q=>`<li>${q}</li>`).join('')}</ul></div></div>`}
+ if(last){h=`<div class="page"><div class="end"><h3>이야기가 주는 마음</h3><p>${s.lesson}</p></div><div class="end"><h3>아이와 이야기 나눠요</h3><ul>${s.ask.map(q=>`<li>${q}</li>`).join('')}</ul></div><p class="origin">${s.origin||'예부터 우리나라에 전해 오는 옛이야기예요.'}</p><aside class="ad" data-slot="end" aria-label="광고"></aside></div>`}
  else{const [scene,txt]=s.p[pg];h=scene?`<div class="page">${ph(`img/${s.id}/${nn(pg)}.${IMG}`,`${pg+1}장 삽화 자리`,scene,s.color,'big')}<p id="txt">${txt}</p></div>`:`<div class="page solo"><p id="txt">${txt}</p></div>`}
- $('stage').innerHTML=h;$('stage').scrollTop=0;loadImgs($('stage'));
+ $('stage').innerHTML=h;$('stage').scrollTop=0;loadImgs($('stage'));$('stage').querySelectorAll('.ad[data-slot]').forEach(fillAd);
  $('dots').innerHTML=Array.from({length:n+1},(_,i)=>`<b class="${i===pg?'on':''}"></b>`).join('');
  $('prev').disabled=pg===0;
  $('next').textContent=last?'다 읽었어요':'다음';

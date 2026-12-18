@@ -25,7 +25,9 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html stories.js _site/
+          cp index.html stories.js privacy.html _site/
+          # 있으면 함께 배포: ads.txt(AdSense), CNAME(직접 산 도메인)
+          for f in ads.txt CNAME; do [ -f "$f" ] && cp "$f" _site/ || true; done
           cp -r img _site/
           touch _site/.nojekyll
           # 배포마다 stories.js 주소에 버전을 붙여 브라우저 캐시를 피함
