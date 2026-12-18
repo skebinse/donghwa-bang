@@ -46,7 +46,7 @@ header.hero{background:var(--main);color:#fff;padding-top:8px;padding-bottom:0}
 .ph{position:relative;margin:0;display:grid;place-items:center;aspect-ratio:16/9;background:var(--c,#eee);border:3px dashed rgba(0,0,0,.18);border-radius:22px;overflow:hidden;text-align:center;color:#3a2a1e}
 .ph span{padding:16px;max-width:34em;font-size:15px;line-height:1.5}
 .ph span b{display:block;font-size:13px;font-weight:400;opacity:.7;margin-bottom:4px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.ph.has img{opacity:1}
 .ph.has{border:0}.ph.has span{display:none}
 .ph span{word-break:keep-all}#reader.night .ph{filter:brightness(.7)}
 /* 목록 */
@@ -218,9 +218,11 @@ const ph=(src,label,scene,color,cls='')=>`<figure class="ph ${cls}" style="--c:$
 function loadImgs(root){
  root.querySelectorAll('figure.ph[data-src]').forEach(f=>{
   if(f.querySelector('img'))return;
-  const i=new Image();i.alt='';i.decoding='async';
-  i.onload=()=>{f.prepend(i);f.classList.add('has')};
-  i.src=f.dataset.src;
+  // 화면에 가까워질 때만 받음(loading=lazy). 파일이 없으면 삽화 자리 설명이 그대로 보임
+  const i=document.createElement('img');i.alt='';i.decoding='async';i.loading='lazy';
+  i.onload=()=>f.classList.add('has');
+  i.onerror=()=>i.remove();
+  i.src=f.dataset.src;f.prepend(i);
  });
 }
 
