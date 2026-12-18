@@ -28,6 +28,9 @@ jobs:
           cp index.html stories.js _site/
           cp -r img _site/
           touch _site/.nojekyll
+          # 배포마다 stories.js 주소에 버전을 붙여 브라우저 캐시를 피함
+          sed -i "s|src=\"stories.js\"|src=\"stories.js?v=${GITHUB_SHA::7}\"|" _site/index.html
+          grep -q "stories.js?v=" _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
