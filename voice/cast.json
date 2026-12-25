@@ -1,21 +1,503 @@
 {
-  "_설명": "roles: 배역 유형별 목소리(Google Chirp3 HD). stories.<id>.lines: 본문 큰따옴표 대사를 나오는 순서대로 누가 말하는지. cast: 인물 → 배역 유형",
-  "roles": {
-    "narrator": {"name": "해설", "voice": "Sulafat", "rate": 0.92},
-    "man":      {"name": "착한 남자 어른", "voice": "Achird", "rate": 0.95},
-    "badman":   {"name": "심술궂은 남자 어른", "voice": "Alnilam", "rate": 0.95},
-    "woman":    {"name": "여자 어른", "voice": "Despina", "rate": 0.95},
-    "oldman":   {"name": "할아버지", "voice": "Algenib", "rate": 0.88},
-    "oldwoman": {"name": "할머니", "voice": "Gacrux", "rate": 0.9},
-    "boy":      {"name": "남자아이", "voice": "Puck", "rate": 1.0, "shift": 2},
-    "girl":     {"name": "여자아이", "voice": "Leda", "rate": 1.0, "shift": 2},
-    "beast":    {"name": "호랑이·도깨비처럼 크고 무서운 역", "voice": "Charon", "rate": 0.85, "shift": -3},
-    "critter":  {"name": "제비·토끼처럼 작은 동물", "voice": "Zephyr", "rate": 1.05, "shift": 3}
+ "_설명": "roles: 배역 유형별 목소리(Google Chirp3 HD). stories.<id>.lines: 본문 큰따옴표 대사를 나오는 순서대로 누가 말하는지. cast: 인물 → 배역 유형",
+ "roles": {
+  "narrator": {
+   "name": "해설",
+   "voice": "Sulafat",
+   "rate": 0.92
   },
-  "stories": {
-    "heungbu": {
-      "cast": {"흥부": "man", "놀부": "badman", "흥부 아내": "woman", "도깨비": "beast"},
-      "lines": ["놀부", "흥부", "흥부", "흥부 아내", "도깨비", "흥부"]
-    }
+  "man": {
+   "name": "착한 남자 어른",
+   "voice": "Achird",
+   "rate": 0.95
+  },
+  "badman": {
+   "name": "심술궂은 남자 어른",
+   "voice": "Alnilam",
+   "rate": 0.95
+  },
+  "woman": {
+   "name": "여자 어른",
+   "voice": "Despina",
+   "rate": 0.95
+  },
+  "oldman": {
+   "name": "할아버지",
+   "voice": "Algenib",
+   "rate": 0.88
+  },
+  "oldwoman": {
+   "name": "할머니",
+   "voice": "Gacrux",
+   "rate": 0.9
+  },
+  "boy": {
+   "name": "남자아이",
+   "voice": "Puck",
+   "rate": 1.0,
+   "shift": 2
+  },
+  "girl": {
+   "name": "여자아이",
+   "voice": "Leda",
+   "rate": 1.0,
+   "shift": 2
+  },
+  "beast": {
+   "name": "호랑이·도깨비처럼 크고 무서운 역",
+   "voice": "Charon",
+   "rate": 0.85,
+   "shift": -3
+  },
+  "critter": {
+   "name": "제비·토끼처럼 작은 동물",
+   "voice": "Zephyr",
+   "rate": 1.05,
+   "shift": 3
+  },
+  "man2": {
+   "name": "젊은 남자(동생·총각·이웃)",
+   "voice": "Iapetus",
+   "rate": 0.95
+  },
+  "badwoman": {
+   "name": "엄한 여자 어른",
+   "voice": "Kore",
+   "rate": 0.95
+  },
+  "fairy": {
+   "name": "선녀·각시",
+   "voice": "Vindemiatrix",
+   "rate": 0.92
+  },
+  "greedyold": {
+   "name": "욕심쟁이 할아버지",
+   "voice": "Rasalgethi",
+   "rate": 0.92
+  },
+  "god": {
+   "name": "산신령·용왕·옥황상제",
+   "voice": "Sadaltager",
+   "rate": 0.88
+  },
+  "noble": {
+   "name": "원님·정승",
+   "voice": "Schedar",
+   "rate": 0.92
+  },
+  "snake": {
+   "name": "구렁이",
+   "voice": "Enceladus",
+   "rate": 0.84,
+   "shift": -2
+  },
+  "slow": {
+   "name": "자라·소처럼 느긋한 동물",
+   "voice": "Umbriel",
+   "rate": 0.88
   }
+ },
+ "stories": {
+  "heungbu": {
+   "cast": {
+    "흥부": "man",
+    "놀부": "badman",
+    "흥부 아내": "woman",
+    "도깨비": "beast"
+   },
+   "lines": [
+    "놀부",
+    "흥부",
+    "흥부",
+    "흥부 아내",
+    "도깨비",
+    "흥부"
+   ]
+  },
+  "kongjwi": {
+   "cast": {
+    "새어머니": "badwoman",
+    "두꺼비": "slow",
+    "선녀": "fairy",
+    "원님": "noble"
+   },
+   "lines": [
+    "새어머니",
+    "두꺼비",
+    "새어머니",
+    "선녀",
+    "원님"
+   ]
+  },
+  "haenim": {
+   "cast": {
+    "호랑이": "beast",
+    "오빠": "boy",
+    "오누이": "girl"
+   },
+   "lines": [
+    "호랑이",
+    "호랑이",
+    "오빠",
+    "오누이",
+    "호랑이",
+    "오빠",
+    "오누이"
+   ]
+  },
+  "tokki": {
+   "cast": {
+    "의원": "oldman",
+    "자라": "slow",
+    "용왕": "god",
+    "토끼": "critter"
+   },
+   "lines": [
+    "의원",
+    "자라",
+    "자라",
+    "용왕",
+    "토끼",
+    "토끼"
+   ]
+  },
+  "hokburi": {
+   "cast": {
+    "할아버지": "oldman",
+    "도깨비": "beast",
+    "욕심쟁이": "greedyold"
+   },
+   "lines": [
+    "할아버지",
+    "도깨비",
+    "할아버지",
+    "도깨비",
+    "욕심쟁이",
+    "도깨비"
+   ]
+  },
+  "hyeongje": {
+   "cast": {
+    "형": "man",
+    "아우": "man2"
+   },
+   "lines": [
+    "형",
+    "아우",
+    "형",
+    "아우",
+    "형"
+   ]
+  },
+  "seonnyeo": {
+   "cast": {
+    "사슴": "critter",
+    "선녀": "fairy",
+    "나무꾼": "man"
+   },
+   "lines": [
+    "사슴",
+    "사슴",
+    "선녀",
+    "사슴",
+    "나무꾼"
+   ]
+  },
+  "dokki": {
+   "cast": {
+    "나무꾼": "man",
+    "산신령": "god",
+    "이웃": "badman"
+   },
+   "lines": [
+    "나무꾼",
+    "산신령",
+    "산신령",
+    "나무꾼",
+    "산신령",
+    "나무꾼",
+    "나무꾼",
+    "산신령",
+    "이웃",
+    "산신령"
+   ]
+  },
+  "gyeonu": {
+   "cast": {
+    "옥황상제": "god",
+    "까치": "critter"
+   },
+   "lines": [
+    "옥황상제",
+    "까치"
+   ]
+  },
+  "patjuk": {
+   "cast": {
+    "호랑이": "beast",
+    "할머니": "oldwoman",
+    "알밤": "boy"
+   },
+   "lines": [
+    "호랑이",
+    "할머니",
+    "할머니",
+    "알밤",
+    "할머니",
+    "알밤",
+    "호랑이"
+   ]
+  },
+  "kkachi": {
+   "cast": {
+    "선비": "man2",
+    "구렁이": "snake",
+    "해설": "narrator"
+   },
+   "lines": [
+    "선비",
+    "구렁이",
+    "해설",
+    "해설",
+    "해설"
+   ]
+  },
+  "gaeguri": {
+   "cast": {
+    "엄마": "woman",
+    "청개구리": "boy",
+    "해설": "narrator"
+   },
+   "lines": [
+    "엄마",
+    "엄마",
+    "엄마",
+    "청개구리",
+    "엄마",
+    "엄마",
+    "엄마",
+    "청개구리",
+    "해설"
+   ]
+  },
+  "matdol": {
+   "cast": {
+    "도둑": "badman",
+    "해설": "narrator"
+   },
+   "lines": [
+    "해설",
+    "해설",
+    "해설",
+    "도둑",
+    "도둑",
+    "도둑",
+    "도둑"
+   ]
+  },
+  "banggwi": {
+   "cast": {
+    "시아버지": "oldman",
+    "며느리": "fairy",
+    "식구": "woman",
+    "장사꾼": "man",
+    "해설": "narrator"
+   },
+   "lines": [
+    "시아버지",
+    "며느리",
+    "시아버지",
+    "며느리",
+    "해설",
+    "식구",
+    "장사꾼",
+    "며느리",
+    "해설",
+    "시아버지"
+   ]
+  },
+  "gotgam": {
+   "cast": {
+    "호랑이": "beast",
+    "엄마": "woman",
+    "해설": "narrator"
+   },
+   "lines": [
+    "호랑이",
+    "엄마",
+    "호랑이",
+    "엄마",
+    "호랑이",
+    "호랑이",
+    "해설"
+   ]
+  },
+  "sogadoen": {
+   "cast": {
+    "게으름뱅이": "man2",
+    "할아버지": "oldman"
+   },
+   "lines": [
+    "게으름뱅이",
+    "할아버지",
+    "게으름뱅이",
+    "게으름뱅이",
+    "할아버지",
+    "게으름뱅이",
+    "게으름뱅이"
+   ]
+  },
+  "saemmul": {
+   "cast": {
+    "할아버지": "man",
+    "욕심쟁이": "greedyold",
+    "해설": "narrator"
+   },
+   "lines": [
+    "할아버지",
+    "욕심쟁이",
+    "해설"
+   ]
+  },
+  "ureong": {
+   "cast": {
+    "총각": "man2",
+    "각시": "fairy"
+   },
+   "lines": [
+    "총각",
+    "각시",
+    "각시",
+    "총각"
+   ]
+  },
+  "jaepan": {
+   "cast": {
+    "호랑이": "beast",
+    "나그네": "man",
+    "소나무": "oldman",
+    "소": "slow",
+    "토끼": "critter"
+   },
+   "lines": [
+    "호랑이",
+    "호랑이",
+    "나그네",
+    "나그네",
+    "소나무",
+    "소",
+    "토끼",
+    "토끼",
+    "호랑이",
+    "토끼"
+   ]
+  },
+  "buchae": {
+   "cast": {
+    "나무꾼": "man",
+    "부자": "badman",
+    "하늘나라사람": "noble"
+   },
+   "lines": [
+    "나무꾼",
+    "나무꾼",
+    "부자",
+    "나무꾼",
+    "하늘나라사람",
+    "나무꾼"
+   ]
+  },
+  "gaegoyang": {
+   "cast": {
+    "소년": "boy",
+    "고양이": "girl",
+    "개": "man2"
+   },
+   "lines": [
+    "소년",
+    "고양이",
+    "개"
+   ]
+  },
+  "kkuldanji": {
+   "cast": {
+    "아이": "boy",
+    "훈장님": "oldman"
+   },
+   "lines": [
+    "아이",
+    "훈장님",
+    "아이",
+    "아이",
+    "아이",
+    "훈장님",
+    "훈장님"
+   ]
+  },
+  "banjjogi": {
+   "cast": {
+    "반쪽이": "boy",
+    "호랑이": "beast",
+    "형": "man"
+   },
+   "lines": [
+    "반쪽이",
+    "반쪽이",
+    "호랑이",
+    "형"
+   ]
+  },
+  "daseot": {
+   "cast": {
+    "주먹손이": "boy",
+    "호랑이": "beast",
+    "콧김손이": "man2"
+   },
+   "lines": [
+    "주먹손이",
+    "호랑이",
+    "콧김손이",
+    "주먹손이"
+   ]
+  },
+  "joppal": {
+   "cast": {
+    "총각": "man2",
+    "정승": "noble"
+   },
+   "lines": [
+    "총각",
+    "총각",
+    "총각",
+    "총각",
+    "정승"
+   ]
+  },
+  "juljuri": {
+   "cast": {
+    "총각": "man2"
+   },
+   "lines": [
+    "총각",
+    "총각"
+   ]
+  },
+  "jihye": {
+   "cast": {
+    "원님": "noble",
+    "아버지": "man",
+    "딸": "girl"
+   },
+   "lines": [
+    "원님",
+    "아버지",
+    "딸",
+    "원님",
+    "딸",
+    "원님",
+    "딸",
+    "원님"
+   ]
+  }
+ }
 }

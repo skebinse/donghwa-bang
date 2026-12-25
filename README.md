@@ -134,6 +134,8 @@ img/<id>/04.webp         4장 (장면 설명이 있는 장만, 번호는 두 자
 
 - `voice/cast.json`: 배역 유형별 목소리(Google Cloud TTS, Chirp3 HD)와 이야기마다 대사를 누가 말하는지(`lines`, 본문 큰따옴표 순서)
 - `node voice/build.mjs <id...>`: `audio/<id>/NN.mp3`(장마다, 마지막은 '이야기가 주는 마음')와 `timing.json`(문장별 시각), `audio/index.json`(녹음 있는 이야기 목록)을 만듦. 클라우드 세션에서는 `NODE_USE_ENV_PROXY=1`이 필요하고, 키는 환경의 Network secrets에 둠
+- `all`: 27편 전부. `--plan`: 녹음하지 않고 누가 무엇을 말하는지만 확인. `"--retake=문장|문장"`: 다섯 번 만들어 가운데 길이를 골라 교체. 잘렸거나 늘어진 것으로 보이는 조각은 끝에 '확인 필요'로 알려 줌
+- 본문(`stories.js`)을 고치면 그 이야기의 녹음도 다시 만들어야 함(대사 수가 바뀌면 `lines`도 고침)
 - 만든 문장은 `voice/.cache`(커밋 안 함)에 보관해 다시 만들 때 비용이 들지 않음
 - 녹음이 없는 이야기, 또는 소리 설정에서 기기 목소리를 고르면 기기 음성(TTS)으로 읽음
 
