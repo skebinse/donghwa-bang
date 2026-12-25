@@ -1,0 +1,21 @@
+{
+  "_설명": "roles: 배역 유형별 목소리(Google Chirp3 HD). stories.<id>.lines: 본문 큰따옴표 대사를 나오는 순서대로 누가 말하는지. cast: 인물 → 배역 유형",
+  "roles": {
+    "narrator": {"name": "해설", "voice": "Sulafat", "rate": 0.92},
+    "man":      {"name": "착한 남자 어른", "voice": "Achird", "rate": 0.95},
+    "badman":   {"name": "심술궂은 남자 어른", "voice": "Alnilam", "rate": 0.95},
+    "woman":    {"name": "여자 어른", "voice": "Despina", "rate": 0.95},
+    "oldman":   {"name": "할아버지", "voice": "Algenib", "rate": 0.88},
+    "oldwoman": {"name": "할머니", "voice": "Gacrux", "rate": 0.9},
+    "boy":      {"name": "남자아이", "voice": "Puck", "rate": 1.0, "shift": 2},
+    "girl":     {"name": "여자아이", "voice": "Leda", "rate": 1.0, "shift": 2},
+    "beast":    {"name": "호랑이·도깨비처럼 크고 무서운 역", "voice": "Charon", "rate": 0.85, "shift": -3},
+    "critter":  {"name": "제비·토끼처럼 작은 동물", "voice": "Zephyr", "rate": 1.05, "shift": 3}
+  },
+  "stories": {
+    "heungbu": {
+      "cast": {"흥부": "man", "놀부": "badman", "흥부 아내": "woman", "도깨비": "beast"},
+      "lines": ["놀부", "흥부", "흥부", "흥부 아내", "도깨비", "흥부"]
+    }
+  }
+}
